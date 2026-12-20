@@ -1,0 +1,37 @@
+[
+  {
+    "question": "001",
+    "path": "001/reference.ifc",
+    "sha256": "edfb9873adb553ffedd063578adb0ee72509185ca2045cb935ed0393b11a9af3",
+    "schema": "IFC2X3",
+    "bytes": 2942597
+  },
+  {
+    "question": "002",
+    "path": "002/reference.ifc",
+    "sha256": "53c8546fa9b4ef158e3c0e230639a2d43a3a89e4bdb676dcfa2fd643fab45533",
+    "schema": "IFC4",
+    "bytes": 6820539
+  },
+  {
+    "question": "003",
+    "path": "003/reference.ifc",
+    "sha256": "74c4b6086fb3dd3aaceaf10e69e9ac54f022ac7571f4f6128d7dab354eb0f27a",
+    "schema": "IFC2X3",
+    "bytes": 9081600
+  },
+  {
+    "question": "004",
+    "path": "004/reference.ifc",
+    "sha256": "4d14ac920714e0b5d7ee6adcb12a64288259ca34158025098fe5e9df36567282",
+    "schema": "IFC2X3",
+    "bytes": 26635957
+  },
+  {
+    "question": "005",
+    "path": "005/reference.ifc",
+    "sha256": "c552a931b39844bae6b21d2b90b42ec2501fc3cc060a332f4f8670f77464c2b8",
+    "schema": "IFC2X3",
+    "bytes": 9526022
+  }
+]

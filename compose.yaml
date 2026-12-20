@@ -1,0 +1,47 @@
+name: cad2bim-eval
+x-common: &common
+  image: cad2bim-eval:1.0.0
+  build: .
+  restart: unless-stopped
+  environment:
+    ADMIN_USERNAME: ${ADMIN_USERNAME:?请在私有 .env 中设置管理员用户名}
+    DATA_DIR: /data
+    REFERENCE_DIR: /references
+    CACHE_DIR: /cache
+    SCORE_THREADS: ${SCORE_THREADS:-2}
+    SCORE_UNIT_TIMEOUT: ${SCORE_UNIT_TIMEOUT:-1800}
+    OPENBLAS_NUM_THREADS: ${SCORE_THREADS:-2}
+    OMP_NUM_THREADS: ${SCORE_THREADS:-2}
+    MKL_NUM_THREADS: ${SCORE_THREADS:-2}
+  volumes:
+    - ./data:/data
+    - ./cache:/cache
+    - ./references:/references:ro
+  networks: [cad2bim]
+  pids_limit: 128
+  stop_grace_period: 20s
+services:
+  web:
+    <<: *common
+    ports:
+      - "0.0.0.0:${HTTP_PORT:-18086}:8000"
+    cpus: 1.5
+    mem_limit: 1g
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health',timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 4
+  worker:
+    <<: *common
+    command: ["python","-m","app.worker"]
+    cpus: 3
+    mem_limit: 14g
+    healthcheck:
+      test: ["CMD","python","-c","import os; assert b'app.worker' in open('/proc/1/cmdline','rb').read()"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+networks:
+  cad2bim:
+    driver: bridge
